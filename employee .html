@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+    }
+
+    header {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .container {
+        width: 80%;
+        margin: 20px auto;
+    }
+
+    .form-container, .table-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        margin-bottom: 20px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        box-sizing: border-box;
+    }
+
+    button {
+        background: #27ae60;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    button:hover {
+        background: #219150;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background: #2c3e50;
+        color: white;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .delete-btn {
+        background: red;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Employee Management System</h1>
+</header>
+
+<div class="container">
+
+    <div class="form-container">
+        <h2>Add Employee</h2>
+
+        <input type="text" id="empId" placeholder="Employee ID">
+        <input type="text" id="empName" placeholder="Employee Name">
+
+        <select id="department">
+            <option value="">Select Department</option>
+            <option>HR</option>
+            <option>IT</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+        </select>
+
+        <input type="email" id="email" placeholder="Email">
+
+        <button onclick="addEmployee()">Add Employee</button>
+    </div>
+
+    <div class="table-container">
+        <h2>Employee List</h2>
+
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function addEmployee() {
+
+    let empId = document.getElementById("empId").value;
+    let empName = document.getElementById("empName").value;
+    let department = document.getElementById("department").value;
+    let email = document.getElementById("email").value;
+
+    if(empId === "" || empName === "" || department === "" || email === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("employeeTable").getElementsByTagName('tbody')[0];
+
+    let newRow = table.insertRow();
+
+    newRow.insertCell(0).innerHTML = empId;
+    newRow.insertCell(1).innerHTML = empName;
+    newRow.insertCell(2).innerHTML = department;
+    newRow.insertCell(3).innerHTML = email;
+
+    let actionCell = newRow.insertCell(4);
+    actionCell.innerHTML =
+        '<button class="delete-btn" onclick="deleteEmployee(this)">Delete</button>';
+
+    document.getElementById("empId").value = "";
+    document.getElementById("empName").value = "";
+    document.getElementById("department").value = "";
+    document.getElementById("email").value = "";
+}
+
+function deleteEmployee(button) {
+    let row = button.parentNode.parentNode;
+    row.remove();
+}
+</script>
+
+</body>
+</html>
